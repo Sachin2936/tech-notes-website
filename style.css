@@ -1,0 +1,145 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #e5e7eb;
+    line-height: 1.6;
+}
+
+.site-header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: #020617;
+    border-bottom: 1px solid #1f2937;
+}
+
+.site-header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.site-header p {
+    color: #9ca3af;
+    font-size: 0.95rem;
+}
+
+.top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+    background: #111827;
+    border-bottom: 1px solid #1f2937;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.top-nav a {
+    text-decoration: none;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: #e5e7eb;
+    border: 1px solid #374151;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.top-nav a:hover {
+    background: #1f2937;
+    transform: translateY(-1px);
+}
+
+.content {
+    max-width: 900px;
+    margin: 1.5rem auto;
+    padding: 0 1rem 2rem;
+}
+
+.card {
+    background: #020617;
+    border-radius: 0.75rem;
+    padding: 1.25rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #1f2937;
+}
+
+.card h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    color: #f9fafb;
+}
+
+.card h3 {
+    font-size: 1.05rem;
+    margin-top: 0.9rem;
+    margin-bottom: 0.3rem;
+    color: #e5e7eb;
+}
+
+.card h4 {
+    font-size: 0.95rem;
+    margin-top: 0.7rem;
+    margin-bottom: 0.2rem;
+    color: #cbd5f5;
+}
+
+.section-content {
+    font-size: 0.9rem;
+    color: #d1d5db;
+    margin-bottom: 0.4rem;
+}
+
+.section-content p {
+    margin-bottom: 0.35rem;
+}
+
+.section-content code {
+    background: #111827;
+    padding: 0.08rem 0.3rem;
+    border-radius: 0.25rem;
+    font-size: 0.85em;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: #9ca3af;
+    border-top: 1px solid #1f2937;
+    background: #020617;
+}
+.accordion {
+    margin-bottom: 0.5rem;
+}
+
+.accordion-btn {
+    width: 100%;
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.7rem;
+    text-align: left;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    border-radius: 0.5rem;
+    transition: background 0.2s;
+}
+
+.accordion-btn:hover {
+    background: #334155;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 0.5rem;
+    transition: max-height 0.3s ease-out;
+}
