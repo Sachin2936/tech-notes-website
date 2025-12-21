@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roadmap Generator – Pcube</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #0f172a;
+            color: #e5e7eb;
+            min-height: 100vh;
+        }
+
+        .generator-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding: 0.6rem 1.2rem;
+            background: #1e293b;
+            color: #e5e7eb;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            border: 1px solid #374151;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #334155;
+            transform: translateY(-2px);
+        }
+
+        #roadmap-generator {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #3b82f6;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #roadmap-generator::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #roadmap-generator h1 {
+            background: linear-gradient(to right, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        #roadmap-generator>p {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="generator-container">
+        <a href="placement.html" class="back-link">← Back to Placement Portal</a>
+
+        <section id="roadmap-generator">
+            <h1>🚀 Reverse Roadmap Generator</h1>
+            <p>Tell us your goal, and we'll build a personalized learning plan just for you.</p>
+            <div class="generator-form">
+                <div class="form-group">
+                    <label>Time Left</label>
+                    <select id="time-left" class="form-control">
+                        <option value="30">30 Days (Crash Course)</option>
+                        <option value="60" selected>60 Days (Balanced)</option>
+                        <option value="90">90 Days (Comprehensive)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Target Role</label>
+                    <select id="target-role" class="form-control">
+                        <option value="frontend">Frontend Developer</option>
+                        <option value="backend">Backend Developer</option>
+                        <option value="fullstack" selected>Full Stack Developer</option>
+                        <option value="datascience">Data Scientist</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Target Company</label>
+                    <select id="target-company" class="form-control">
+                        <option value="service">Service Based (TCS, Infy)</option>
+                        <option value="product" selected>Product Based (Amazon, Google)</option>
+                        <option value="startup">Startup (High Growth)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Current Level</label>
+                    <select id="current-level" class="form-control">
+                        <option value="beginner" selected>Beginner (No Code)</option>
+                        <option value="intermediate">Intermediate (Know Basics)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <div class="range-container">
+                        <label>Daily Hours: <span id="hours-val">5</span>h</label>
+                        <input type="range" id="daily-hours" min="1" max="12" value="5"
+                            oninput="document.getElementById('hours-val').innerText = this.value">
+                    </div>
+                </div>
+                <button class="generate-btn" onclick="generateRoadmap()">Generate My Plan</button>
+            </div>
+            <div id="roadmap-result"></div>
+        </section>
+    </div>
+
+    <script src="roadmap-logic.js"></script>
+</body>
+
+</html>
